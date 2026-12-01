@@ -1,1 +1,363 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6f3f25">
+<title>Escape game du cookie — Mme Biscotta</title>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<header class="hero">
+  <div class="hero__inner">
+    <img src="cookie.svg" class="hero__cookie" alt="">
+    <div class="readable hero__copy">
+      <p class="eyebrow">GÉOGRAPHIE CM1 · SE NOURRIR</p>
+      <h1>Le secret de Mme Biscotta</h1>
+      <p>Retrouve les ingrédients de sa recette, suis leur voyage à travers le monde et ouvre la boîte secrète.</p>
+    </div>
+    <div class="lock-badge" aria-hidden="true">🔐</div>
+  </div>
+</header>
 
+<main class="shell">
+  <section class="mission-bar readable">
+    <strong>Mission :</strong> chaque bonne réponse ouvre l’enveloppe suivante. Tu ne peux pas sauter une étape.
+    <span class="mission-note">Les 🔊 permettent de faire lire les textes et les réponses.</span>
+  </section>
+
+  <nav class="envelopes" aria-label="Progression de l'escape game">
+    <button class="env is-current" data-open-stage="0"><span>✉️</span><b>Départ</b><small>Lettre</small></button>
+    <button class="env" data-open-stage="1" disabled><span>1</span><b>Farine</b><small>Labyrinthe</small></button>
+    <button class="env" data-open-stage="2" disabled><span>2</span><b>Le B</b><small>France & Brésil</small></button>
+    <button class="env" data-open-stage="3" disabled><span>3</span><b>Sucre</b><small>Deux filières</small></button>
+    <button class="env" data-open-stage="4" disabled><span>4</span><b>Sel</b><small>Code secret</small></button>
+    <button class="env" data-open-stage="5" disabled><span>5</span><b>Cacao</b><small>Facture</small></button>
+    <button class="env" data-open-stage="6" disabled><span>6</span><b>Chocolat</b><small>Transformations</small></button>
+    <button class="env" data-open-stage="7" disabled><span>7</span><b>Vanille</b><small>Grand voyage</small></button>
+    <button class="env" data-open-stage="8" disabled><span>🔒</span><b>Cadenas</b><small>Recette finale</small></button>
+  </nav>
+
+  <section id="stage-0" class="stage">
+    <div class="stage-head">
+      <div class="readable">
+        <p class="kicker">LETTRE DE MME BISCOTTA</p>
+        <h2>Une recette… presque complète</h2>
+        <p>Mme Biscotta a volontairement effacé plusieurs ingrédients. Pour les retrouver, il faut suivre les traces de ses voyages et résoudre ses énigmes.</p>
+      </div>
+      <span class="wax" aria-hidden="true">B</span>
+    </div>
+
+    <figure class="document">
+      <img src="lettre-intro.webp" alt="Lettre de Mme Biscotta présentant la recette secrète et les ingrédients manquants">
+    </figure>
+
+    <div class="letter-audio readable">
+      Cher apprenti. Je suis tellement heureuse de pouvoir te transmettre tout mon savoir concernant ma fameuse recette de cookies.
+      Pour réussir ces délicieux cookies, tu dois réunir les ingrédients indiqués sur ma lettre. Mais je ne vais pas te donner tous mes secrets aussi facilement.
+      J’ai voyagé pour me fournir directement sur place et j’ai appris les différentes étapes de fabrication de certains aliments.
+      Cette recette se mérite : pour l’obtenir, tu devras suivre les traces de mes voyages et résoudre les énigmes.
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="start-game" type="button">Ouvrir l’enveloppe 1</button>
+    </div>
+  </section>
+
+  <section id="stage-1" class="stage is-hidden">
+    <div class="stage-head">
+      <div class="readable">
+        <p class="kicker">ENVELOPPE 1</p>
+        <h2>Perdue chez Monsieur Meunier</h2>
+        <p>Retrouve la sortie du labyrinthe. Les lettres rencontrées sur le bon chemin forment le premier ingrédient secret.</p>
+      </div>
+      <span class="wax" aria-hidden="true">1</span>
+    </div>
+
+    <div class="clue readable">
+      Mme Biscotta est allée voir Monsieur Meunier dans le village voisin. Elle y a aussi pris trois œufs bien frais, mais l’exploitation était si immense qu’elle s’y est perdue.
+    </div>
+
+    <figure class="document document--medium">
+      <img src="labyrinthe.webp" alt="Labyrinthe de Monsieur Meunier contenant des lettres">
+    </figure>
+
+    <div class="answer-card">
+      <label for="answer-1">Quel mot lis-tu sur le bon chemin ?</label>
+      <div class="input-row">
+        <input id="answer-1" autocomplete="off" spellcheck="false" maxlength="12" placeholder="Ton ingrédient">
+        <button class="speaker" type="button" data-speak="Quel mot lis-tu sur le bon chemin ?" aria-label="Lire la question">🔊</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="check-1" type="button">Valider l’énigme</button>
+      <button class="secondary" id="reset-1" type="button">Réinitialiser</button>
+    </div>
+    <div id="feedback-1" class="feedback" aria-live="polite"></div>
+  </section>
+
+  <section id="stage-2" class="stage is-hidden">
+    <div class="stage-head">
+      <div class="readable">
+        <p class="kicker">ENVELOPPE 2</p>
+        <h2>La lettre B mène à deux destinations</h2>
+        <p>Le produit agricole qui permet d’obtenir la farine est le blé : sa première lettre est B. Mme Biscotta a utilisé cette lettre pour poursuivre son voyage.</p>
+      </div>
+      <span class="wax" aria-hidden="true">2</span>
+    </div>
+
+    <figure class="document"><img src="lettre2.webp" alt="Deuxième lettre de Mme Biscotta avec trois articles agricoles"></figure>
+
+    <div class="puzzle-grid">
+      <article class="puzzle-card">
+        <h3>Étape française</h3>
+        <p class="readable">Parmi les trois articles, quel produit agricole du nord de la France a conduit Mme Biscotta vers la fabrication du sucre ?</p>
+        <div class="choice-grid" id="crop-choices"></div>
+      </article>
+      <article class="puzzle-card">
+        <h3>Étape sud-américaine</h3>
+        <p class="readable">Quel grand pays d’Amérique du Sud commence par B et possède au nord-ouest une immense forêt très célèbre ?</p>
+        <div class="choice-grid" id="country-choices-2"></div>
+      </article>
+    </div>
+
+    <details class="map-details">
+      <summary>Afficher la carte de France</summary>
+      <img src="carte-france.webp" alt="Carte de France avec plusieurs villes repères">
+    </details>
+
+    <div class="actions">
+      <button class="primary" id="check-2" type="button">Valider l’énigme</button>
+      <button class="secondary" id="reset-2" type="button">Réinitialiser</button>
+    </div>
+    <div id="feedback-2" class="feedback" aria-live="polite"></div>
+  </section>
+
+  <section id="stage-3" class="stage is-hidden">
+    <div class="stage-head">
+      <div class="readable">
+        <p class="kicker">ENVELOPPE 3</p>
+        <h2>Deux plantes, deux sucres</h2>
+        <p>À Saint-Quentin, Mme Biscotta a observé la betterave sucrière. Au Brésil, elle a observé la canne à sucre. Remets chaque filière dans l’ordre pour découvrir les deux ingrédients.</p>
+      </div>
+      <span class="wax" aria-hidden="true">3</span>
+    </div>
+
+    <figure class="document document--wide"><img src="etapes-sucre.webp" alt="Document de Mme Biscotta sur les étapes de fabrication du sucre"></figure>
+
+    <div class="chains">
+      <article class="chain-card">
+        <h3>Canne à sucre</h3>
+        <p class="readable">Place les quatre images dans l’ordre, du champ au sucre obtenu.</p>
+        <div class="sort-bank" id="cane-bank"></div>
+        <div class="sort-slots" id="cane-slots"></div>
+      </article>
+      <article class="chain-card">
+        <h3>Betterave sucrière</h3>
+        <p class="readable">Place les quatre images dans l’ordre, du champ au sucre obtenu.</p>
+        <div class="sort-bank" id="beet-bank"></div>
+        <div class="sort-slots" id="beet-slots"></div>
+      </article>
+    </div>
+
+    <div class="secret-result is-hidden" id="sugar-secret">
+      <strong>Secrets découverts :</strong> CASSONADE + SUCRE BLANC
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="check-3" type="button">Valider l’énigme</button>
+      <button class="secondary" id="reset-3" type="button">Réinitialiser</button>
+    </div>
+    <div id="feedback-3" class="feedback" aria-live="polite"></div>
+  </section>
+
+  <section id="stage-4" class="stage is-hidden">
+    <div class="stage-head">
+      <div class="readable">
+        <p class="kicker">ENVELOPPE 4</p>
+        <h2>Le code du sel</h2>
+        <p>Le nom de la ville est écrit avec un alphabet décalé. L’indice « SEL devient TFM » te permet de comprendre le code.</p>
+      </div>
+      <span class="wax" aria-hidden="true">4</span>
+    </div>
+
+    <figure class="document document--medium"><img src="lettre-sel.webp" alt="Lettre codée de Mme Biscotta pour retrouver la ville productrice de sel"></figure>
+
+    <div class="code-box">
+      <div class="coded-word">HVFSBOEF</div>
+      <div class="readable code-hint">Indice : dans ce code, <b>SEL</b> s’écrit <b>TFM</b>.</div>
+      <label for="answer-4">Dans quelle ville Mme Biscotta a-t-elle acheté son sel ?</label>
+      <input id="answer-4" autocomplete="off" spellcheck="false" maxlength="15" placeholder="Nom de la ville">
+    </div>
+
+    <details class="map-details">
+      <summary>Afficher la carte de France</summary>
+      <img src="carte-france.webp" alt="Carte de France avec Guérande et plusieurs villes repères">
+    </details>
+
+    <div class="actions">
+      <button class="primary" id="check-4" type="button">Valider l’énigme</button>
+      <button class="secondary" id="reset-4" type="button">Réinitialiser</button>
+    </div>
+    <div id="feedback-4" class="feedback" aria-live="polite"></div>
+  </section>
+
+  <section id="stage-5" class="stage is-hidden">
+    <div class="stage-head">
+      <div class="readable">
+        <p class="kicker">ENVELOPPE 5</p>
+        <h2>4300 km plus loin</h2>
+        <p>Depuis Guérande, Mme Biscotta rejoint un pays d’Afrique de l’Ouest au climat chaud et humide, dont le nom évoque un éléphant. Il faut ensuite choisir les bonnes fèves.</p>
+      </div>
+      <span class="wax" aria-hidden="true">5</span>
+    </div>
+
+    <figure class="document document--medium"><img src="ticket-cacao.webp" alt="Lettre et facture de Mme Biscotta pour retrouver le pays et les fèves achetées"></figure>
+
+    <div class="puzzle-grid">
+      <article class="puzzle-card">
+        <h3>Le pays</h3>
+        <div class="choice-grid" id="country-choices-5"></div>
+      </article>
+      <article class="puzzle-card">
+        <h3>Les fèves</h3>
+        <div class="choice-grid" id="bean-choices"></div>
+      </article>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="check-5" type="button">Valider l’énigme</button>
+      <button class="secondary" id="reset-5" type="button">Réinitialiser</button>
+    </div>
+    <div id="feedback-5" class="feedback" aria-live="polite"></div>
+  </section>
+
+  <section id="stage-6" class="stage is-hidden">
+    <div class="stage-head">
+      <div class="readable">
+        <p class="kicker">ENVELOPPE 6</p>
+        <h2>Du cacao au chocolat</h2>
+        <p>La lettre B de la bonne fève est déjà acquise. Remets les sept transformations suivantes dans l’ordre : leurs lettres révéleront la suite du nom du pays.</p>
+      </div>
+      <span class="wax" aria-hidden="true">6</span>
+    </div>
+
+    <figure class="document document--wide"><img src="belgique.webp" alt="Document de Mme Biscotta sur les étapes de transformation du cacao en chocolat"></figure>
+
+    <div class="cocoa-puzzle">
+      <div class="sort-bank cocoa-bank" id="cocoa-bank"></div>
+      <div class="sort-slots cocoa-slots" id="cocoa-slots"></div>
+    </div>
+    <div class="secret-result is-hidden" id="belgium-secret"><strong>Pays révélé :</strong> BELGIQUE</div>
+
+    <div class="actions">
+      <button class="primary" id="check-6" type="button">Valider l’énigme</button>
+      <button class="secondary" id="reset-6" type="button">Réinitialiser</button>
+    </div>
+    <div id="feedback-6" class="feedback" aria-live="polite"></div>
+  </section>
+
+  <section id="stage-7" class="stage is-hidden">
+    <div class="stage-head">
+      <div class="readable">
+        <p class="kicker">ENVELOPPE 7</p>
+        <h2>Le grand voyage de la vanille</h2>
+        <p>Depuis Paris, suis les indices géographiques et remets les étapes du trajet dans l’ordre. La destination finale te donnera le dernier ingrédient.</p>
+      </div>
+      <span class="wax" aria-hidden="true">7</span>
+    </div>
+
+    <figure class="document document--wide"><img src="vanille.webp" alt="Lettre de Mme Biscotta décrivant un trajet de Paris vers une île de l'océan Indien"></figure>
+
+    <details class="map-details" open>
+      <summary>Planisphère</summary>
+      <img src="planisphere-physique.webp" alt="Planisphère physique avec continents et océans">
+    </details>
+
+    <div class="route-puzzle">
+      <div class="sort-bank route-bank" id="route-bank"></div>
+      <div class="sort-slots route-slots" id="route-slots"></div>
+    </div>
+
+    <div class="final-choice-block">
+      <h3>Destination finale et ingrédient</h3>
+      <div class="choice-grid" id="island-choices"></div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="check-7" type="button">Valider l’énigme</button>
+      <button class="secondary" id="reset-7" type="button">Réinitialiser</button>
+    </div>
+    <div id="feedback-7" class="feedback" aria-live="polite"></div>
+  </section>
+
+  <section id="stage-8" class="stage is-hidden">
+    <div class="stage-head">
+      <div class="readable">
+        <p class="kicker">LE CADENAS FINAL</p>
+        <h2>La boîte secrète de Mme Biscotta</h2>
+        <p>Reconstitue d’abord la recette, puis trouve les trois chiffres du cadenas grâce à tout ce que tu as découvert.</p>
+      </div>
+      <span class="wax wax--lock" aria-hidden="true">🔒</span>
+    </div>
+
+    <figure class="document document--medium"><img src="lettre-fin.webp" alt="Lettre finale de Mme Biscotta avec les trois indices du cadenas"></figure>
+
+    <article class="recipe-card">
+      <h3>Complète la recette</h3>
+      <div id="recipe-lines" class="recipe-lines"></div>
+      <div id="recipe-bank" class="recipe-bank"></div>
+    </article>
+
+    <article class="lock-card">
+      <h3>Code du cadenas</h3>
+      <div class="readable lock-clues">
+        <p><b>Chiffre 1 :</b> le nombre de milliers de kilomètres parcourus par la vanille.</p>
+        <p><b>Chiffre 2 :</b> la place dans l’alphabet de la première lettre du pays producteur de cacao.</p>
+        <p><b>Chiffre 3 :</b> le nombre de lettres de la ville productrice de sel.</p>
+      </div>
+      <div class="lock-inputs">
+        <input id="code-1" inputmode="numeric" maxlength="1" aria-label="Premier chiffre">
+        <input id="code-2" inputmode="numeric" maxlength="1" aria-label="Deuxième chiffre">
+        <input id="code-3" inputmode="numeric" maxlength="1" aria-label="Troisième chiffre">
+      </div>
+    </article>
+
+    <div class="actions">
+      <button class="primary primary--gold" id="check-8" type="button">Ouvrir le cadenas</button>
+      <button class="secondary" id="reset-8" type="button">Réinitialiser</button>
+    </div>
+    <div id="feedback-8" class="feedback" aria-live="polite"></div>
+  </section>
+
+  <section id="victory" class="victory is-hidden">
+    <div class="victory__icon">🍪</div>
+    <div class="readable">
+      <p class="kicker">BOÎTE OUVERTE !</p>
+      <h2>Bravo, apprenti de Mme Biscotta !</h2>
+      <p>Tu as retrouvé les ingrédients, leurs lieux de production et plusieurs étapes de transformation.</p>
+    </div>
+  </section>
+
+  <section id="travel-book" class="travel-book is-hidden">
+    <div class="readable">
+      <p class="kicker">CARNET DE VOYAGE DU COOKIE</p>
+      <h2>La provenance des ingrédients</h2>
+      <p>Voici le bilan à retenir après l’enquête.</p>
+    </div>
+    <img src="trace-cookie.webp" alt="Trace écrite sur la provenance des ingrédients du cookie">
+    <div class="travel-grid">
+      <div>🌾 <b>Blé</b><span>France</span></div>
+      <div>🧂 <b>Sel</b><span>Guérande (France)</span></div>
+      <div>🫘 <b>Cacao</b><span>Côte d’Ivoire</span></div>
+      <div>🌿 <b>Vanille</b><span>Madagascar</span></div>
+      <div>🧊 <b>Sucre</b><span>Brésil</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>Géographie CM1 · Se nourrir · Escape game du cookie</footer>
+<script src="app.js?v=1"></script>
+<script src="speech.js?v=1"></script>
+</body>
+</html>
