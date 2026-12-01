@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#6f3f25">
 <title>Escape game du cookie — Mme Biscotta</title>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <header class="hero">
@@ -289,15 +289,40 @@
       <div class="choice-grid" id="island-choices"></div>
     </div>
 
-    <article class="distance-card">
+    <article class="distance-card is-hidden" id="measurement-workspace">
       <div class="readable">
         <h3>Dernier indice pour le cadenas : mesure la distance</h3>
-        <p>Une fois la destination finale trouvée, utilise <b>l’échelle du planisphère</b> pour estimer la distance à vol d’oiseau entre <b>Paris</b> et cette destination. Arrondis au <b>millier de kilomètres le plus proche</b>.</p>
-        <p class="distance-help">Astuce : compare la longueur Paris → destination avec la barre d’échelle 0–4 000 km du planisphère.</p>
+        <p>Tu as choisi une destination. Utilise maintenant la <b>carte de mesure</b> et le <b>distributeur de règles</b> pour estimer la distance à vol d’oiseau entre <b>Paris</b> et la destination que tu as sélectionnée.</p>
+        <p class="distance-help">Place les règles bout à bout. Tu peux fabriquer autant de règles que nécessaire. Le jeu ne compte pas les kilomètres à ta place. Arrondis ensuite au <b>millier de kilomètres le plus proche</b>.</p>
       </div>
+
+      <div class="measure-scroll-hint">↔ Sur tablette, fais défiler la carte horizontalement si nécessaire.</div>
+      <div class="interactive-measure-scroll">
+        <div class="interactive-measure-map" id="interactive-measure-map">
+          <img src="planisphere-politique.webp" alt="Planisphère politique utilisé pour mesurer la distance">
+          <div class="scale-mask" aria-hidden="true">Utilise les règles virtuelles</div>
+          <div class="measure-marker measure-marker--paris" aria-label="Paris"><span></span><b>Paris</b></div>
+          <div class="measure-marker measure-marker--target" id="measure-target" aria-live="polite"><span></span><b id="measure-target-label">Destination choisie</b></div>
+          <div class="measure-rulers" id="measure-rulers" aria-label="Règles placées sur la carte"></div>
+        </div>
+      </div>
+
+      <div class="ruler-dispenser">
+        <div class="readable ruler-dispenser__intro">
+          <strong>📏 Distributeur de règles</strong>
+          <span>Appuie sur + pour faire apparaître une nouvelle règle. Chaque règle peut être déplacée, tournée et supprimée.</span>
+        </div>
+        <div class="ruler-dispenser__buttons">
+          <button type="button" class="ruler-add" data-km="1000">＋ 1 000 km</button>
+          <button type="button" class="ruler-add" data-km="2000">＋ 2 000 km</button>
+          <button type="button" class="ruler-add" data-km="4000">＋ 4 000 km</button>
+          <button type="button" class="ruler-clear" id="clear-rulers">🗑 Tout effacer</button>
+        </div>
+      </div>
+
       <label for="distance-7">Distance estimée et arrondie :</label>
       <div class="distance-input-row">
-        <input id="distance-7" inputmode="numeric" autocomplete="off" placeholder="ex. 9 000" aria-label="Distance estimée en kilomètres">
+        <input id="distance-7" inputmode="numeric" autocomplete="off" placeholder="Écris ton estimation" aria-label="Distance estimée en kilomètres">
         <span>km</span>
       </div>
     </article>
@@ -379,7 +404,7 @@
 </main>
 
 <footer>Géographie CM1 · Se nourrir · Escape game du cookie</footer>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 <script src="speech.js?v=1"></script>
 </body>
 </html>

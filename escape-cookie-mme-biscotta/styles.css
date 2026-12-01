@@ -95,3 +95,63 @@ input.wrong{border-color:var(--bad)!important;background:var(--badbg)!important}
 .distance-help{font-size:.9rem}.distance-card label{display:block;font-weight:800;margin:12px 0 7px}
 .distance-input-row{display:flex;align-items:center;gap:8px;max-width:320px}.distance-input-row input{width:100%;min-height:46px;border:2px solid #ccb48d;border-radius:9px;background:#fff;padding:9px 11px;font-weight:800}.distance-input-row span{font-weight:800;color:var(--muted)}
 .geo-note{background:#f5f0e5;border-left:4px solid #9a7a4c;border-radius:10px;padding:11px 48px 11px 13px;margin:12px 0;color:#5f4e3f}
+
+
+/* V7 — carte de mesure et distributeur de règles virtuelles */
+.interactive-measure-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;margin:12px auto;border-radius:14px}
+.measure-scroll-hint{display:none;margin:8px 0 5px;color:#735f52;font-size:.82rem;font-weight:800}
+.interactive-measure-map{
+  position:relative;
+  width:100%;
+  min-width:900px;
+  max-width:980px;
+  margin:0 auto;
+  overflow:hidden;
+  border:2px solid #bca27b;
+  border-radius:14px;
+  background:#d8eef8;
+  box-shadow:0 6px 16px rgba(58,36,22,.10);
+  touch-action:pan-y;
+}
+.interactive-measure-map>img{display:block;width:100%;height:auto}
+.scale-mask{
+  position:absolute;right:2.6%;bottom:4.2%;width:18%;min-width:145px;
+  padding:7px 8px;border:1px solid #bca27b;border-radius:8px;
+  background:#fffaf0;color:#735f52;text-align:center;
+  font:800 11px/1.2 "Segoe UI",sans-serif;z-index:6;
+}
+.measure-marker{position:absolute;z-index:12;transform:translate(-50%,-100%);pointer-events:none;color:#602d1c;font:900 11px/1.1 "Segoe UI",sans-serif;text-align:center;text-shadow:0 1px #fff}
+.measure-marker span{display:block;width:14px;height:14px;margin:0 auto 2px;border-radius:50% 50% 50% 0;background:#c43f36;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);transform:rotate(-45deg)}
+.measure-marker b{display:inline-block;background:rgba(255,255,255,.92);border:1px solid #d5bd85;border-radius:6px;padding:2px 5px;white-space:nowrap}
+.measure-marker--paris{left:48.6%;top:34.1%}
+.measure-marker--target{left:53.0%;top:61.2%}
+.measure-rulers{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.ruler-dispenser{margin:12px 0 14px;padding:12px;border:1px solid #d5bd85;border-radius:12px;background:#fff3ce}
+.ruler-dispenser__intro{padding-right:42px}.ruler-dispenser__intro strong,.ruler-dispenser__intro span{display:block}.ruler-dispenser__intro span{margin-top:3px;color:#735f52;font-size:.88rem}
+.ruler-dispenser__buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ruler-add,.ruler-clear{border:2px solid #b98c3f;background:#fffaf0;color:#5d3b20;border-radius:10px;min-height:44px;padding:8px 12px;font-weight:900;cursor:pointer}
+.ruler-add:hover,.ruler-add:focus,.ruler-clear:hover,.ruler-clear:focus{outline:none;background:#fff0bf;box-shadow:0 0 0 3px rgba(185,140,63,.15)}
+.ruler-clear{border-color:#bfae91;color:#725d49;background:#f7f0e2}
+.map-ruler{
+  --ruler-width:8.9%;--ruler-angle:0deg;--counter-angle:0deg;
+  position:absolute;left:8%;top:10%;width:var(--ruler-width);height:44px;
+  transform-origin:0 50%;transform:rotate(var(--ruler-angle));
+  pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;z-index:20;
+}
+.map-ruler__line{position:absolute;left:0;right:0;top:17px;height:8px;border:2px solid #2d2119;border-radius:3px;background:linear-gradient(90deg,#f1c95d,#fff1ad);box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.map-ruler__line::before,.map-ruler__line::after{content:"";position:absolute;top:-7px;width:2px;height:19px;background:#2d2119}.map-ruler__line::before{left:-2px}.map-ruler__line::after{right:-2px}
+.map-ruler__label{position:absolute;left:50%;top:-10px;transform:translateX(-50%);white-space:nowrap;background:#fff9de;border:1px solid #b98c3f;border-radius:999px;padding:1px 7px;font:900 11px/1.35 "Segoe UI",sans-serif;color:#553b1e;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.map-ruler__handle{position:absolute;left:0;top:9px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;border:2px solid #6f4329;background:#fff;color:#6f4329;display:grid;place-items:center;font:900 16px/1 sans-serif;cursor:grab;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.map-ruler__handle:active{cursor:grabbing}
+.map-ruler__controls{position:absolute;left:100%;top:2px;display:flex;gap:3px;margin-left:6px;transform:rotate(var(--counter-angle));transform-origin:left center}
+.map-ruler__controls button{width:30px;height:30px;padding:0;border:1px solid #bca27b;border-radius:8px;background:#fff;color:#543823;font-weight:900;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.map-ruler__controls button:hover,.map-ruler__controls button:focus{outline:none;background:#fff0bf}
+.map-ruler.is-dragging{z-index:40}.map-ruler.is-dragging .map-ruler__line{box-shadow:0 3px 9px rgba(0,0,0,.35)}
+@media(max-width:720px){
+ .ruler-dispenser__buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ruler-add,.ruler-clear{padding:7px 8px;font-size:.88rem}
+ .map-ruler__label{font-size:9px;padding:1px 5px}
+ .scale-mask{font-size:9px;min-width:115px}
+}
+
+@media(max-width:980px){.measure-scroll-hint{display:block}.interactive-measure-map{width:900px;max-width:none}}

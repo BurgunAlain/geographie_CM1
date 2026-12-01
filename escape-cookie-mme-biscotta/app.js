@@ -89,6 +89,7 @@ function renderChoices(container,items,selectedRef,onSelect){
       selectedRef.value=selectedRef.value===item.id?null:item.id;
       qsa('.choice',box).forEach(x=>x.classList.toggle('is-selected',x.dataset.id===selectedRef.value));
       qsa('.choice',box).forEach(x=>x.classList.remove('correct','wrong'));
+      if(typeof onSelect==='function')onSelect(selectedRef.value,item);
     };
     d.addEventListener('click',choose);
     d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}});
@@ -349,9 +350,51 @@ function checkRoute(){
  qsa('.route-slot').forEach(s=>{s.classList.remove('correct','wrong');const r=+s.dataset.rank;const id=Object.keys(routeState.place).find(k=>routeState.place[k]===r);if(id){const it=routeItems.find(x=>x.id===id);s.classList.add(it.rank===r?'correct':'wrong');s.querySelector('.route-chip')?.classList.add(it.rank===r?'correct':'wrong')}else s.classList.add('wrong')});
  return all;
 }
+
+// ---------- Carte de mesure + distributeur de règles ----------
+// Les longueurs sont calibrées pour la carte interactive : Paris → Madagascar ≈ 9 000 km.
+const RULER_WIDTHS={1000:2.235,2000:4.470,4000:8.940};
+const TARGET_MARKERS={
+ madagascar:{label:'Madagascar',left:53.0,top:61.2},
+ comores:{label:'Comores',left:54.0,top:58.3},
+ maurice:{label:'Île Maurice',left:56.2,top:61.0}
+};
+let rulerCounter=0,lastMeasureTarget=null;
+function clearRulers(){const layer=qs('#measure-rulers');if(layer)layer.innerHTML='';rulerCounter=0}
+function updateMeasureWorkspace(){
+ const box=qs('#measurement-workspace');const target=TARGET_MARKERS[islandSel.value];
+ if(!box)return;
+ if(!target){box.classList.add('is-hidden');clearRulers();lastMeasureTarget=null;return}
+ box.classList.remove('is-hidden');
+ const marker=qs('#measure-target');const label=qs('#measure-target-label');
+ if(marker){marker.style.left=target.left+'%';marker.style.top=target.top+'%'}
+ if(label)label.textContent=target.label;
+ if(lastMeasureTarget!==islandSel.value){clearRulers();lastMeasureTarget=islandSel.value}
+}
+function addRuler(km){
+ const layer=qs('#measure-rulers');if(!layer||!RULER_WIDTHS[km])return;
+ const ruler=document.createElement('div');ruler.className='map-ruler';ruler.dataset.km=km;ruler.dataset.angle='0';
+ ruler.style.setProperty('--ruler-width',RULER_WIDTHS[km]+'%');ruler.style.setProperty('--ruler-angle','0deg');ruler.style.setProperty('--counter-angle','0deg');
+ const offset=(rulerCounter++%7)*4;ruler.style.left=(7+offset)+'%';ruler.style.top=(10+offset*.55)+'%';
+ ruler.innerHTML=`<div class="map-ruler__line"></div><span class="map-ruler__label">${Number(km).toLocaleString('fr-FR')} km</span><button type="button" class="map-ruler__handle" aria-label="Déplacer la règle">⋮⋮</button><div class="map-ruler__controls"><button type="button" data-turn="-15" aria-label="Tourner la règle vers la gauche">↶</button><button type="button" data-turn="15" aria-label="Tourner la règle vers la droite">↷</button><button type="button" data-delete aria-label="Supprimer cette règle">×</button></div>`;
+ layer.appendChild(ruler);bindRulerDrag(ruler);
+ ruler.querySelectorAll('[data-turn]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const a=Number(ruler.dataset.angle||0)+Number(b.dataset.turn);ruler.dataset.angle=a;ruler.style.setProperty('--ruler-angle',a+'deg');ruler.style.setProperty('--counter-angle',(-a)+'deg')});
+ ruler.querySelector('[data-delete]').onclick=e=>{e.preventDefault();e.stopPropagation();ruler.remove()};
+}
+function bindRulerDrag(ruler){
+ const handle=ruler.querySelector('.map-ruler__handle');let dragging=false,pid=null,startX=0,startY=0,startLeft=0,startTop=0;
+ handle.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();dragging=true;pid=e.pointerId;handle.setPointerCapture?.(pid);ruler.classList.add('is-dragging');const layer=qs('#measure-rulers');const lr=layer.getBoundingClientRect();startX=e.clientX;startY=e.clientY;startLeft=(parseFloat(ruler.style.left)||0)/100*lr.width;startTop=(parseFloat(ruler.style.top)||0)/100*lr.height});
+ handle.addEventListener('pointermove',e=>{if(!dragging||e.pointerId!==pid)return;e.preventDefault();const layer=qs('#measure-rulers');const lr=layer.getBoundingClientRect();const x=Math.max(8,Math.min(lr.width-12,startLeft+(e.clientX-startX)));const y=Math.max(8,Math.min(lr.height-12,startTop+(e.clientY-startY)));ruler.style.left=(x/lr.width*100)+'%';ruler.style.top=(y/lr.height*100)+'%'});
+ const end=e=>{if(!dragging||e.pointerId!==pid)return;dragging=false;ruler.classList.remove('is-dragging');try{handle.releasePointerCapture?.(pid)}catch{}pid=null};
+ handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);
+}
+qsa('.ruler-add').forEach(b=>b.addEventListener('click',()=>addRuler(Number(b.dataset.km))));
+qs('#clear-rulers')?.addEventListener('click',clearRulers);
+
 function reset7(){
- state[7].hadError=false;clearFeedback(7);routeState=makeSortState(routeItems.map(x=>x.id));islandSel.value=null;renderRoute();renderChoices('#island-choices',islandOptions,islandSel,()=>{});
+ state[7].hadError=false;clearFeedback(7);routeState=makeSortState(routeItems.map(x=>x.id));islandSel.value=null;renderRoute();renderChoices('#island-choices',islandOptions,islandSel,()=>updateMeasureWorkspace());
  const distance=qs('#distance-7');if(distance){distance.value='';distance.classList.remove('correct','wrong')}
+ clearRulers();lastMeasureTarget=null;qs('#measurement-workspace')?.classList.add('is-hidden');
 }
 qs('#reset-7').onclick=reset7;
 qs('#check-7').onclick=()=>{
@@ -364,7 +407,7 @@ qs('#check-7').onclick=()=>{
  if(!(a&&b&&c)){
    state[7].hadError=true;
    let hint='Le trajet, la destination ou la distance contient encore une erreur. Relis les indices et utilise les deux planisphères.';
-   if(a&&b&&!c) hint='La destination est correcte. Mesure maintenant Paris → Madagascar avec la barre d’échelle et arrondis au millier de kilomètres le plus proche.';
+   if(a&&b&&!c) hint='La destination est correcte. Utilise maintenant le distributeur de règles pour mesurer Paris → Madagascar, puis arrondis au millier de kilomètres le plus proche.';
    setFeedback(7,'bad',hint);return
  }
  if(stageSuccess(7,'Destination finale : Madagascar. Le dernier ingrédient secret est la VANILLE. La distance Paris–Madagascar est d’environ 9 000 km : retiens bien ce nombre pour le cadenas.')){
