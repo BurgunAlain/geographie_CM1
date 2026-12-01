@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#6f3f25">
 <title>Escape game du cookie — Mme Biscotta</title>
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <header class="hero">
@@ -28,13 +28,13 @@
 
   <nav class="envelopes" aria-label="Progression de l'escape game">
     <button class="env is-current" data-open-stage="0"><span>✉️</span><b>Départ</b><small>Lettre</small></button>
-    <button class="env" data-open-stage="1" disabled><span>1</span><b>Farine</b><small>Labyrinthe</small></button>
-    <button class="env" data-open-stage="2" disabled><span>2</span><b>Le B</b><small>France & Brésil</small></button>
-    <button class="env" data-open-stage="3" disabled><span>3</span><b>Sucre</b><small>Deux filières</small></button>
-    <button class="env" data-open-stage="4" disabled><span>4</span><b>Sel</b><small>Code secret</small></button>
-    <button class="env" data-open-stage="5" disabled><span>5</span><b>Cacao</b><small>Facture</small></button>
-    <button class="env" data-open-stage="6" disabled><span>6</span><b>Chocolat</b><small>Transformations</small></button>
-    <button class="env" data-open-stage="7" disabled><span>7</span><b>Vanille</b><small>Grand voyage</small></button>
+    <button class="env" data-open-stage="1" disabled><span>1</span><b>Enveloppe 1</b><small>Labyrinthe</small></button>
+    <button class="env" data-open-stage="2" disabled><span>2</span><b>Enveloppe 2</b><small>Deux destinations</small></button>
+    <button class="env" data-open-stage="3" disabled><span>3</span><b>Enveloppe 3</b><small>Deux filières</small></button>
+    <button class="env" data-open-stage="4" disabled><span>4</span><b>Enveloppe 4</b><small>Message codé</small></button>
+    <button class="env" data-open-stage="5" disabled><span>5</span><b>Enveloppe 5</b><small>4300 km plus loin</small></button>
+    <button class="env" data-open-stage="6" disabled><span>6</span><b>Enveloppe 6</b><small>Transformations</small></button>
+    <button class="env" data-open-stage="7" disabled><span>7</span><b>Enveloppe 7</b><small>Grand voyage</small></button>
     <button class="env" data-open-stage="8" disabled><span>🔒</span><b>Cadenas</b><small>Recette finale</small></button>
   </nav>
 
@@ -100,8 +100,8 @@
     <div class="stage-head">
       <div class="readable">
         <p class="kicker">ENVELOPPE 2</p>
-        <h2>La lettre B mène à deux destinations</h2>
-        <p>Le produit agricole qui permet d’obtenir la farine est le blé : sa première lettre est B. Mme Biscotta a utilisé cette lettre pour poursuivre son voyage.</p>
+        <h2>Deux nouvelles destinations</h2>
+        <p>Mme Biscotta te demande de suivre la première lettre du produit agricole qui permet d’obtenir la farine. À toi de retrouver cette lettre, puis d’utiliser les documents pour identifier les deux étapes de son voyage.</p>
       </div>
       <span class="wax" aria-hidden="true">2</span>
     </div>
@@ -111,7 +111,7 @@
     <div class="puzzle-grid">
       <article class="puzzle-card">
         <h3>Étape française</h3>
-        <p class="readable">Parmi les trois articles, quel produit agricole du nord de la France a conduit Mme Biscotta vers la fabrication du sucre ?</p>
+        <p class="readable">Parmi les trois articles, quel produit agricole commençant par la bonne lettre Mme Biscotta a-t-elle observé près de Saint-Quentin ?</p>
         <div class="choice-grid" id="crop-choices"></div>
       </article>
       <article class="puzzle-card">
@@ -137,13 +137,13 @@
     <div class="stage-head">
       <div class="readable">
         <p class="kicker">ENVELOPPE 3</p>
-        <h2>Deux plantes, deux sucres</h2>
-        <p>À Saint-Quentin, Mme Biscotta a observé la betterave sucrière. Au Brésil, elle a observé la canne à sucre. Remets chaque filière dans l’ordre pour découvrir les deux ingrédients.</p>
+        <h2>Deux filières, un secret</h2>
+        <p>À Saint-Quentin puis au Brésil, Mme Biscotta a observé deux filières différentes. Remets chacune dans l’ordre pour découvrir les deux ingrédients secrets.</p>
       </div>
       <span class="wax" aria-hidden="true">3</span>
     </div>
 
-    <figure class="document document--wide"><img src="etapes-sucre.webp" alt="Document de Mme Biscotta sur les étapes de fabrication du sucre"></figure>
+    <figure class="document document--wide"><img src="etapes-sucre.webp" alt="Document de Mme Biscotta présentant deux filières à remettre dans l’ordre"></figure>
 
     <div class="chains">
       <article class="chain-card">
@@ -175,7 +175,7 @@
     <div class="stage-head">
       <div class="readable">
         <p class="kicker">ENVELOPPE 4</p>
-        <h2>Le code du sel</h2>
+        <h2>Le message codé</h2>
         <p>Le nom de la ville est écrit avec un alphabet décalé. L’indice « SEL devient TFM » te permet de comprendre le code.</p>
       </div>
       <span class="wax" aria-hidden="true">4</span>
@@ -236,7 +236,7 @@
     <div class="stage-head">
       <div class="readable">
         <p class="kicker">ENVELOPPE 6</p>
-        <h2>Du cacao au chocolat</h2>
+        <h2>Les transformations des fèves</h2>
         <p>La lettre B de la bonne fève est déjà acquise. Remets les sept transformations suivantes dans l’ordre : leurs lettres révéleront la suite du nom du pays.</p>
       </div>
       <span class="wax" aria-hidden="true">6</span>
@@ -261,8 +261,8 @@
     <div class="stage-head">
       <div class="readable">
         <p class="kicker">ENVELOPPE 7</p>
-        <h2>Le grand voyage de la vanille</h2>
-        <p>Depuis Paris, suis les indices géographiques et remets les étapes du trajet dans l’ordre. La destination finale te donnera le dernier ingrédient.</p>
+        <h2>Le grand voyage</h2>
+        <p>Depuis Paris, suis les indices géographiques et remets les étapes du trajet dans l’ordre. La destination finale te permettra d’identifier le dernier ingrédient secret.</p>
       </div>
       <span class="wax" aria-hidden="true">7</span>
     </div>
@@ -270,8 +270,13 @@
     <figure class="document document--wide"><img src="vanille.webp" alt="Lettre de Mme Biscotta décrivant un trajet de Paris vers une île de l'océan Indien"></figure>
 
     <details class="map-details" open>
-      <summary>Planisphère</summary>
+      <summary>Planisphère physique</summary>
       <img src="planisphere-physique.webp" alt="Planisphère physique avec continents et océans">
+    </details>
+
+    <details class="map-details">
+      <summary>Planisphère politique avec le nom des pays</summary>
+      <img src="planisphere-politique.webp" alt="Planisphère politique avec le nom des pays">
     </details>
 
     <div class="route-puzzle">
@@ -282,6 +287,23 @@
     <div class="final-choice-block">
       <h3>Destination finale et ingrédient</h3>
       <div class="choice-grid" id="island-choices"></div>
+    </div>
+
+    <article class="distance-card">
+      <div class="readable">
+        <h3>Dernier indice pour le cadenas : mesure la distance</h3>
+        <p>Une fois la destination finale trouvée, utilise <b>l’échelle du planisphère</b> pour estimer la distance à vol d’oiseau entre <b>Paris</b> et cette destination. Arrondis au <b>millier de kilomètres le plus proche</b>.</p>
+        <p class="distance-help">Astuce : compare la longueur Paris → destination avec la barre d’échelle 0–4 000 km du planisphère.</p>
+      </div>
+      <label for="distance-7">Distance estimée et arrondie :</label>
+      <div class="distance-input-row">
+        <input id="distance-7" inputmode="numeric" autocomplete="off" placeholder="ex. 9 000" aria-label="Distance estimée en kilomètres">
+        <span>km</span>
+      </div>
+    </article>
+
+    <div class="geo-note readable">
+      <strong>Repère pour l’étape d’Afrique de l’Est :</strong> cherche un pays montagneux, sans accès à la mer et voisin de la Somalie.
     </div>
 
     <div class="actions">
@@ -357,7 +379,7 @@
 </main>
 
 <footer>Géographie CM1 · Se nourrir · Escape game du cookie</footer>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=6"></script>
 <script src="speech.js?v=1"></script>
 </body>
 </html>

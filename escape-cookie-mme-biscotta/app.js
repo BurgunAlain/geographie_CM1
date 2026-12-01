@@ -53,6 +53,15 @@ function unlock(n){
   const next=qs(`[data-open-stage="${n+1}"]`);
   if(next) next.disabled=false;
 }
+
+function revealSolvedEnvelope(n,title,subtitle='Trouvé ✓'){
+  const tab=qs(`[data-open-stage="${n}"]`);
+  if(!tab)return;
+  const b=tab.querySelector('b');
+  const small=tab.querySelector('small');
+  if(b)b.textContent=title;
+  if(small)small.textContent=subtitle;
+}
 function stageSuccess(n,msg){
   if(state[n].hadError){
     setFeedback(n,'train',msg+' Tout est maintenant correct, mais cette tentative contenait une erreur. Réinitialise l’enveloppe et réussis-la sans faute pour l’ouvrir.');
@@ -107,7 +116,8 @@ qs('#check-1').onclick=()=>{
   qs('#answer-1').classList.toggle('correct',ok);
   qs('#answer-1').classList.toggle('wrong',!ok);
   if(!ok){state[1].hadError=true;setFeedback(1,'bad','Ce n’est pas encore le bon mot. Observe le chemin du labyrinthe et relève les lettres dans l’ordre.');return}
-  if(stageSuccess(1,'Farine trouvée ! La première lettre du produit agricole qui permet de la fabriquer est B.')) {
+  if(stageSuccess(1,'Premier ingrédient retrouvé : FARINE. Ouvre l’enveloppe suivante et suis le nouvel indice.')) {
+    revealSolvedEnvelope(1,'Farine');
     qs('[data-open-stage="2"]').disabled=false;
   }
 };
@@ -121,8 +131,9 @@ const cropOptions=[
 ];
 const country2Options=[
   {id:'bresil',label:'Brésil'},
-  {id:'argentine',label:'Argentine'},
-  {id:'chili',label:'Chili'}
+  {id:'bangladesh',label:'Bangladesh'},
+  {id:'belgique',label:'Belgique'},
+  {id:'bulgarie',label:'Bulgarie'}
 ];
 function reset2(){
   state[2].hadError=false;selCrop.value=null;selCountry2.value=null;clearFeedback(2);
@@ -135,6 +146,7 @@ qs('#check-2').onclick=()=>{
   const b=markChoice('#country-choices-2','bresil',selCountry2.value);
   if(!(a&&b)){state[2].hadError=true;setFeedback(2,'bad','Une des deux destinations n’est pas correcte. Relis les articles agricoles et l’indice sur l’Amérique du Sud.');return}
   if(stageSuccess(2,'Bravo ! Mme Biscotta a observé la betterave sucrière dans le nord de la France puis la canne à sucre au Brésil.')){
+    revealSolvedEnvelope(2,'Betterave + Brésil');
     qs('[data-open-stage="3"]').disabled=false;
   }
 };
@@ -169,7 +181,7 @@ function renderSort(bankSel,slotsSel,items,sortState,slotCount){
 function sortCard(item,sortState,rerender,placed=false){
   const d=document.createElement('div');d.className='sort-card'+(sortState.selected===item.id?' is-selected':'');
   d.dataset.id=item.id;d.tabIndex=0;d.setAttribute('role','button');
-  d.innerHTML=`<img src="${item.img}" alt=""><span>${item.label}</span>${speakerHTML(item.label)}`;
+  d.innerHTML=`<img src="${item.img}" alt=""><span>${item.label}</span>${item.letter?`<span class="sort-extra">Lettre : ${item.letter}</span>`:""}${speakerHTML(item.label + (item.letter?` — lettre ${item.letter}`:""))}`;
   const act=e=>{
     if(e?.target?.closest('.speaker'))return;
     if(sortState.place[item.id]){sortState.place[item.id]=null;sortState.selected=null;rerender();return}
@@ -199,13 +211,13 @@ const caneItems=[
  {id:'cane-field',label:'Champ de canne à sucre',img:'sucre-card-2.webp',rank:1},
  {id:'cane-harvest',label:'Récolte de la canne à sucre',img:'sucre-card-1.webp',rank:2},
  {id:'cane-factory',label:'Transformation en usine',img:'sucre-card-3.webp',rank:3},
- {id:'cassonade',label:'Cassonade',img:'sucre-card-4.webp',rank:4}
+ {id:'cassonade',label:'Produit final brun',img:'sucre-card-4.webp',rank:4}
 ];
 const beetItems=[
  {id:'beet-field',label:'Champ de betteraves sucrières',img:'sucre-card-8.webp',rank:1},
  {id:'beet-harvest',label:'Récolte des betteraves',img:'sucre-card-7.webp',rank:2},
  {id:'beet-factory',label:'Transformation en usine',img:'sucre-card-6.webp',rank:3},
- {id:'white-sugar',label:'Sucre blanc',img:'sucre-card-5.webp',rank:4}
+ {id:'white-sugar',label:'Produit final blanc',img:'sucre-card-5.webp',rank:4}
 ];
 let caneState=makeSortState(caneItems.map(x=>x.id)),beetState=makeSortState(beetItems.map(x=>x.id));
 function reset3(){
@@ -221,6 +233,7 @@ qs('#check-3').onclick=()=>{
   if(!(a&&b)){state[3].hadError=true;setFeedback(3,'bad','Au moins une étape est mal placée. Observe ce qui se passe du champ jusqu’au sucre obtenu.');return}
   qs('#sugar-secret').classList.remove('is-hidden');
   if(stageSuccess(3,'Les lettres révèlent deux ingrédients : CASSONADE et SUCRE BLANC.')){
+    revealSolvedEnvelope(3,'Deux sucres');
     qs('[data-open-stage="4"]').disabled=false;
   }
 };
@@ -233,6 +246,7 @@ qs('#check-4').onclick=()=>{
   qs('#answer-4').classList.toggle('correct',ok);qs('#answer-4').classList.toggle('wrong',!ok);
   if(!ok){state[4].hadError=true;setFeedback(4,'bad','Le code n’est pas encore déchiffré. Compare chaque lettre de SEL avec TFM : chaque lettre a été avancée d’une place.');return}
   if(stageSuccess(4,'Guérande ! Mme Biscotta y a acheté son sel.')){
+    revealSolvedEnvelope(4,'Guérande');
     qs('[data-open-stage="5"]').disabled=false;
   }
 };
@@ -261,19 +275,20 @@ qs('#check-5').onclick=()=>{
  const b=markChoice('#bean-choices','cacao',selBean.value);
  if(!(a&&b)){state[5].hadError=true;setFeedback(5,'bad','Une réponse n’est pas correcte. Utilise l’indice sur le pays et observe bien les différentes fèves de la facture.');return}
  if(stageSuccess(5,'Côte d’Ivoire et fèves de cacao ! Garde aussi la lettre B associée à ces fèves : elle servira à l’enveloppe suivante.')){
+   revealSolvedEnvelope(5,'Côte d’Ivoire + cacao');
    qs('[data-open-stage="6"]').disabled=false;
  }
 };
 
 // ---------- Enveloppe 6 ----------
 const cocoaItems=[
- {id:'fermentation',label:'Fermentation',img:'cacao-fermentation.webp',rank:1},
- {id:'sechage',label:'Séchage',img:'cacao-sechage.webp',rank:2},
- {id:'torrefaction',label:'Torréfaction',img:'cacao-torrefaction.webp',rank:3},
- {id:'broyage',label:'Broyage',img:'cacao-broyage.webp',rank:4},
- {id:'melange',label:'Mélange',img:'cacao-melange.webp',rank:5},
- {id:'conchage',label:'Conchage',img:'cacao-conchage.webp',rank:6},
- {id:'moulage',label:'Moulage',img:'cacao-moulage.webp',rank:7}
+ {id:'fermentation',label:'Fermentation',letter:'E',img:'cacao-fermentation.webp',rank:1},
+ {id:'sechage',label:'Séchage',letter:'L',img:'cacao-sechage.webp',rank:2},
+ {id:'torrefaction',label:'Torréfaction',letter:'G',img:'cacao-torrefaction.webp',rank:3},
+ {id:'broyage',label:'Broyage',letter:'I',img:'cacao-broyage.webp',rank:4},
+ {id:'melange',label:'Mélange',letter:'Q',img:'cacao-melange.webp',rank:5},
+ {id:'conchage',label:'Conchage',letter:'U',img:'cacao-conchage.webp',rank:6},
+ {id:'moulage',label:'Moulage',letter:'E',img:'cacao-moulage.webp',rank:7}
 ];
 let cocoaState=makeSortState(cocoaItems.map(x=>x.id));
 function reset6(){
@@ -287,6 +302,7 @@ qs('#check-6').onclick=()=>{
  if(!ok){state[6].hadError=true;setFeedback(6,'bad','L’ordre des transformations n’est pas encore correct. Pars des fèves fermentées et séchées, puis suis leur transformation jusqu’au moulage.');return}
  qs('#belgium-secret').classList.remove('is-hidden');
  if(stageSuccess(6,'Avec la lettre B des fèves puis les lettres des étapes, tu obtiens BELGIQUE. Mme Biscotta y a transformé son cacao en chocolat.')){
+   revealSolvedEnvelope(6,'Belgique');
    qs('[data-open-stage="7"]').disabled=false;
  }
 };
@@ -335,12 +351,24 @@ function checkRoute(){
 }
 function reset7(){
  state[7].hadError=false;clearFeedback(7);routeState=makeSortState(routeItems.map(x=>x.id));islandSel.value=null;renderRoute();renderChoices('#island-choices',islandOptions,islandSel,()=>{});
+ const distance=qs('#distance-7');if(distance){distance.value='';distance.classList.remove('correct','wrong')}
 }
 qs('#reset-7').onclick=reset7;
 qs('#check-7').onclick=()=>{
- const a=checkRoute();const b=markChoice('#island-choices','madagascar',islandSel.value);
- if(!(a&&b)){state[7].hadError=true;setFeedback(7,'bad','Le trajet ou la destination finale n’est pas correct. Relis les indices dans l’ordre et repère les continents et océans sur le planisphère.');return}
- if(stageSuccess(7,'Destination finale : Madagascar. Le dernier ingrédient secret est la VANILLE.')){
+ const a=checkRoute();
+ const b=markChoice('#island-choices','madagascar',islandSel.value);
+ const distanceEl=qs('#distance-7');
+ const numeric=Number(String(distanceEl?.value||'').replace(/[^0-9]/g,''));
+ const c=numeric===9000;
+ if(distanceEl){distanceEl.classList.remove('correct','wrong');distanceEl.classList.add(c?'correct':'wrong')}
+ if(!(a&&b&&c)){
+   state[7].hadError=true;
+   let hint='Le trajet, la destination ou la distance contient encore une erreur. Relis les indices et utilise les deux planisphères.';
+   if(a&&b&&!c) hint='La destination est correcte. Mesure maintenant Paris → Madagascar avec la barre d’échelle et arrondis au millier de kilomètres le plus proche.';
+   setFeedback(7,'bad',hint);return
+ }
+ if(stageSuccess(7,'Destination finale : Madagascar. Le dernier ingrédient secret est la VANILLE. La distance Paris–Madagascar est d’environ 9 000 km : retiens bien ce nombre pour le cadenas.')){
+   revealSolvedEnvelope(7,'Madagascar + vanille');
    qs('[data-open-stage="8"]').disabled=false;
  }
 };
@@ -406,7 +434,7 @@ const documentSpeeches={
  'lettre-sel.webp':`Une fois mon sucre rangé dans mes valises, je suis partie vers l’ouest de la France pour acheter mon sel, dans une ville située près de l’océan. Là-bas, l’eau de mer remplit de grands bassins où les sauniers récoltent ce trésor blanc. Pour savoir dans quelle ville exactement je me suis procuré ce sel exceptionnel, il suffit de lire son nom juste ici : H V F S B O E F. Tu n’arrives pas à lire ? C’est parce qu’il y a un code, un alphabet particulier. Petit indice : dans cet alphabet, le mot sel s’écrit T F M. J’en ai profité pour acheter ma levure chimique dans le premier magasin que j’ai trouvé.`,
  'ticket-cacao.webp':`Depuis le lieu où j’ai récolté mon sel, j’ai repris la route vers une terre bien plus lointaine. Cette destination se trouve à environ 4300 kilomètres de mon étape précédente. C’est un pays d’Afrique situé sur la côte Ouest. Le climat sur cette côte est chaud et humide. Son nom évoque un éléphant. Trouve ce pays et ce que j’y ai acheté. Choisis bien les bonnes fèves, elles te serviront pour la prochaine étape.`,
  'belgique.webp':`Les fèves de cacao que j’avais rapportées ont traversé la mer jusqu’à un pays européen réputé pour ses chocolats et le savoir-faire de ses chocolatiers. Dans ce pays, j’ai découvert que fabriquer du chocolat demande plusieurs transformations avant d’obtenir une tablette prête à être dégustée ou de créer des pépites de chocolat. Les fèves que tu as trouvées dans l’enveloppe précédente correspondent à la première étape. À présent, remets les autres étapes dans le bon ordre. Les lettres cachées te révéleront le pays où je me trouve.`,
- 'vanille.webp':`Mes chocolats étaient enfin prêts, mais il manquait encore la touche finale. J’ai donc repris la route et pris l’avion depuis Paris. Peu après le décollage, nous avons survolé un pays voisin de la France connu pour ses hautes montagnes communes avec notre territoire. Nous avons ensuite poursuivi notre route au-dessus d’un pays dont la forme rappelle un objet que l’on porte aux pieds. Puis nous avons atteint un pays du nord-est de l’Afrique traversé par un très long fleuve. Notre avion poursuit sa route vers le sud en entrant dans un immense pays africain situé juste sous l’étape précédente. Nous avons ensuite survolé un pays montagneux d’Afrique de l’Est, entouré de cinq pays dont la Somalie à l’est, et sans accès à la mer. Après cela, nous avons traversé une immense étendue d’eau située à l’est du continent africain.`,
+ 'vanille.webp':`Mes chocolats étaient enfin prêts, mais il manquait encore la touche finale. J’ai donc repris la route et pris l’avion depuis Paris. Peu après le décollage, nous avons survolé un pays voisin de la France connu pour ses hautes montagnes communes avec notre territoire. Nous avons ensuite poursuivi notre route au-dessus d’un pays dont la forme rappelle un objet que l’on porte aux pieds. Puis nous avons atteint un pays du nord-est de l’Afrique traversé par un très long fleuve. Notre avion poursuit sa route vers le sud en entrant dans un immense pays africain situé juste sous l’étape précédente. Nous avons ensuite survolé un pays montagneux d’Afrique de l’Est, sans accès à la mer et voisin de la Somalie à l’est. Après cela, nous avons traversé une immense étendue d’eau située à l’est du continent africain.`,
  'lettre-fin.webp':`Bravo, mon apprenti. Grâce à ta curiosité et à tes recherches, tu as réussi à retrouver tous les ingrédients de ma recette secrète et à suivre leur voyage à travers le monde. Voici maintenant ma recette complète. Complète les ingrédients manquants grâce à tout ce que tu as découvert. La boîte est protégée par un cadenas. Chiffre 1 : le nombre de milliers de kilomètres parcourus par la vanille. Chiffre 2 : la place dans l’alphabet de la première lettre du pays producteur de cacao. Chiffre 3 : le nombre de lettres de la ville productrice de sel.`
 };
 qsa('.document img').forEach(img=>{
