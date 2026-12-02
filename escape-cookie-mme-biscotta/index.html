@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#6f3f25">
 <title>Escape game du cookie — Mme Biscotta</title>
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <header class="hero">
@@ -310,12 +310,13 @@
       <div class="ruler-dispenser">
         <div class="readable ruler-dispenser__intro">
           <strong>📏 Distributeur de règles</strong>
-          <span>Appuie sur + pour faire apparaître une nouvelle règle. Chaque règle peut être déplacée, tournée et supprimée.</span>
+          <span>Appuie sur + pour faire apparaître une nouvelle règle. Déplace-la et tourne-la, puis appuie sur 🔒 Fixer : les outils disparaissent et la règle ne bouge plus. Si tu dois corriger ton travail, utilise 🔓 Réactiver les règles fixées.</span>
         </div>
         <div class="ruler-dispenser__buttons">
           <button type="button" class="ruler-add" data-km="1000">＋ 1 000 km</button>
           <button type="button" class="ruler-add" data-km="2000">＋ 2 000 km</button>
           <button type="button" class="ruler-add" data-km="4000">＋ 4 000 km</button>
+          <button type="button" class="ruler-unlock" id="unlock-rulers">🔓 Réactiver les règles fixées</button>
           <button type="button" class="ruler-clear" id="clear-rulers">🗑 Tout effacer</button>
         </div>
       </div>
@@ -404,7 +405,7 @@
 </main>
 
 <footer>Géographie CM1 · Se nourrir · Escape game du cookie</footer>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 <script src="speech.js?v=1"></script>
 </body>
 </html>

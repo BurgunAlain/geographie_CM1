@@ -375,20 +375,30 @@ function addRuler(km){
  const layer=qs('#measure-rulers');if(!layer||!RULER_WIDTHS[km])return;
  const ruler=document.createElement('div');ruler.className='map-ruler';ruler.dataset.km=km;ruler.dataset.angle='0';
  ruler.style.setProperty('--ruler-width',RULER_WIDTHS[km]+'%');ruler.style.setProperty('--ruler-angle','0deg');ruler.style.setProperty('--counter-angle','0deg');
- const offset=(rulerCounter++%7)*4;ruler.style.left=(7+offset)+'%';ruler.style.top=(10+offset*.55)+'%';
- ruler.innerHTML=`<div class="map-ruler__line"></div><span class="map-ruler__label">${Number(km).toLocaleString('fr-FR')} km</span><button type="button" class="map-ruler__handle" aria-label="Déplacer la règle">⋮⋮</button><div class="map-ruler__controls"><button type="button" data-turn="-15" aria-label="Tourner la règle vers la gauche">↶</button><button type="button" data-turn="15" aria-label="Tourner la règle vers la droite">↷</button><button type="button" data-delete aria-label="Supprimer cette règle">×</button></div>`;
+ const spawn=rulerCounter++%7;const spawnPos=[{l:7,t:8},{l:10,t:26},{l:13,t:44},{l:16,t:62},{l:19,t:80},{l:30,t:8},{l:33,t:26}][spawn];ruler.style.left=spawnPos.l+'%';ruler.style.top=spawnPos.t+'%';
+ ruler.dataset.locked='0';
+ ruler.innerHTML=`<div class="map-ruler__line"></div><span class="map-ruler__label">${Number(km).toLocaleString('fr-FR')} km</span><button type="button" class="map-ruler__handle" aria-label="Déplacer la règle">⋮⋮</button><div class="map-ruler__controls"><button type="button" data-turn="-15" aria-label="Tourner la règle vers la gauche">↶</button><button type="button" data-turn="15" aria-label="Tourner la règle vers la droite">↷</button><button type="button" data-lock aria-label="Fixer cette règle">🔒</button><button type="button" data-delete aria-label="Supprimer cette règle">×</button></div>`;
  layer.appendChild(ruler);bindRulerDrag(ruler);
- ruler.querySelectorAll('[data-turn]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const a=Number(ruler.dataset.angle||0)+Number(b.dataset.turn);ruler.dataset.angle=a;ruler.style.setProperty('--ruler-angle',a+'deg');ruler.style.setProperty('--counter-angle',(-a)+'deg')});
+ ruler.querySelectorAll('[data-turn]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();if(ruler.dataset.locked==='1')return;const a=Number(ruler.dataset.angle||0)+Number(b.dataset.turn);ruler.dataset.angle=a;ruler.style.setProperty('--ruler-angle',a+'deg');ruler.style.setProperty('--counter-angle',(-a)+'deg')});
  ruler.querySelector('[data-delete]').onclick=e=>{e.preventDefault();e.stopPropagation();ruler.remove()};
+ const lockButton=ruler.querySelector('[data-lock]');
+ lockButton.onclick=e=>{e.preventDefault();e.stopPropagation();setRulerLocked(ruler,true)};
+}
+function setRulerLocked(ruler,locked){
+ ruler.dataset.locked=locked?'1':'0';
+ ruler.classList.toggle('is-fixed',locked);
+ ruler.setAttribute('aria-label',locked?'Règle fixée.':'Règle modifiable.');
+ ruler.title=locked?'Règle fixée':'';
 }
 function bindRulerDrag(ruler){
  const handle=ruler.querySelector('.map-ruler__handle');let dragging=false,pid=null,startX=0,startY=0,startLeft=0,startTop=0;
- handle.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();dragging=true;pid=e.pointerId;handle.setPointerCapture?.(pid);ruler.classList.add('is-dragging');const layer=qs('#measure-rulers');const lr=layer.getBoundingClientRect();startX=e.clientX;startY=e.clientY;startLeft=(parseFloat(ruler.style.left)||0)/100*lr.width;startTop=(parseFloat(ruler.style.top)||0)/100*lr.height});
+ handle.addEventListener('pointerdown',e=>{if(ruler.dataset.locked==='1')return;e.preventDefault();e.stopPropagation();dragging=true;pid=e.pointerId;handle.setPointerCapture?.(pid);ruler.classList.add('is-dragging');const layer=qs('#measure-rulers');const lr=layer.getBoundingClientRect();startX=e.clientX;startY=e.clientY;startLeft=(parseFloat(ruler.style.left)||0)/100*lr.width;startTop=(parseFloat(ruler.style.top)||0)/100*lr.height});
  handle.addEventListener('pointermove',e=>{if(!dragging||e.pointerId!==pid)return;e.preventDefault();const layer=qs('#measure-rulers');const lr=layer.getBoundingClientRect();const x=Math.max(8,Math.min(lr.width-12,startLeft+(e.clientX-startX)));const y=Math.max(8,Math.min(lr.height-12,startTop+(e.clientY-startY)));ruler.style.left=(x/lr.width*100)+'%';ruler.style.top=(y/lr.height*100)+'%'});
  const end=e=>{if(!dragging||e.pointerId!==pid)return;dragging=false;ruler.classList.remove('is-dragging');try{handle.releasePointerCapture?.(pid)}catch{}pid=null};
  handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);
 }
 qsa('.ruler-add').forEach(b=>b.addEventListener('click',()=>addRuler(Number(b.dataset.km))));
+qs('#unlock-rulers')?.addEventListener('click',()=>qsa('.map-ruler.is-fixed',qs('#measure-rulers')).forEach(r=>setRulerLocked(r,false)));
 qs('#clear-rulers')?.addEventListener('click',clearRulers);
 
 function reset7(){
